@@ -1,0 +1,335 @@
+
+/* ================= GLOBAL RESET ================= */
+*{
+    margin:0;              
+    box-sizing:border-box; 
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Smooth scrolling for navigation links */
+html{
+    scroll-behavior:smooth;
+}
+
+/* Body styling */
+body{
+    background: radial-gradient(circle at top right, #1a1a1a, #000000 70%);
+    color:#ffffff;
+    text-align:center;
+}
+
+/* ================= NAVBAR ================= */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 40px;
+
+    /* Glass effect */
+    background:rgba(255,255,255,0.04);
+    backdrop-filter:blur(10px);
+
+    border-bottom:1px solid rgba(212,175,55,0.2);
+    position:sticky;
+    top:0;
+}
+
+nav h1{
+    color:#d4af37;
+}
+
+/* Navigation links */
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#ccc;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#d4af37;
+}
+
+/* ================= HERO SECTION ================= */
+.hero{
+    height:90vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:0 10%;
+}
+
+.hero h2{
+    font-size:60px;
+    font-weight:700;
+}
+
+/* Gradient text for name */
+.hero span{
+    background:linear-gradient(to right,#d4af37,#f5d76e);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+/* Subtitle */
+.hero p{
+    margin-top:20px;
+    font-size:22px;
+    color:#bbb;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.social-links{
+    margin-top:40px;
+    display:flex;
+    gap:30px;
+}
+
+/* Circle container */
+.social-links a{
+    width:70px;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(212,175,55,0.3);
+
+    transition: all 0.35s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+/* SVG icons */
+.social-links svg{
+    width:35px;
+    height:35px;
+    transition:0.3s;
+    z-index:2;
+}
+
+/* Hover animation */
+.social-links a:hover{
+    transform:translateY(-8px) scale(1.08);
+    border:1px solid #d4af37;
+
+    /* Glow effect */
+    box-shadow: 
+        0 0 15px rgba(212,175,55,0.6),
+        0 0 30px rgba(212,175,55,0.4),
+        0 0 60px rgba(212,175,55,0.2);
+
+    animation: glowPulse 1.5s infinite alternate;
+}
+
+/* Icon zoom */
+.social-links a:hover svg{
+    transform:scale(1.15);
+}
+
+/* Background glow layer */
+.social-links a::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, rgba(212,175,55,0.4), transparent 70%);
+    opacity:0;
+    transition:0.4s;
+}
+
+.social-links a:hover::before{
+    opacity:1;
+}
+
+/* Glow animation keyframes */
+@keyframes glowPulse{
+    from{
+        box-shadow:0 0 10px rgba(212,175,55,0.4);
+    }
+    to{
+        box-shadow:0 0 40px rgba(212,175,55,0.8);
+    }
+}
+
+/* ================= SECTION GENERAL ================= */
+section{
+    padding:70px 10%;
+}
+
+/* Section heading */
+.section-title{
+    font-size:34px;
+    margin-bottom:40px;
+    color:#d4af37;
+}
+
+/* ================= ABOUT ================= */
+.about p{
+    max-width:900px;
+    margin:auto;
+    color:#ccc;
+    font-size:20px;
+    line-height:1.6;
+}
+
+/* ================= PROJECTS ================= */
+.projects-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+/* Project card design */
+.project-card{
+    width:300px;
+    padding:25px;
+    border-radius:15px;
+
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(212,175,55,0.2);
+
+    transition:0.3s;
+}
+
+/* Hover effect */
+.project-card:hover{
+    transform:translateY(-10px);
+    border-color:#d4af37;
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Project text */
+.project-card p{
+    color:#bbb;
+    margin-top:10px;
+}
+
+/* Tech stack highlight */
+.tech{
+    margin-top:10px;
+    font-size:14px;
+    color:#d4af37;
+}
+
+/* Project bullet points */
+.project-card ul{
+    text-align:left;
+    margin-top:10px;
+    padding-left:18px;
+    color:#ccc;
+}
+
+.project-card ul li{
+    margin-bottom:6px;
+    font-size:14px;
+}
+
+/* ================= SKILLS ================= */
+.skills-container{
+    max-width:600px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+/* Skill label */
+.skill p{
+    text-align:left;
+    margin-bottom:5px;
+}
+
+/* Progress bar background */
+.bar{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,0.1);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+/* Filled progress */
+.progress{
+    height:100%;
+    background:linear-gradient(to right,#d4af37,#f5d76e);
+}
+
+/* ================= CONTACT ================= */
+.contact-form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+/* Input fields */
+.contact-form input,
+.contact-form textarea{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid rgba(212,175,55,0.3);
+    background:rgba(255,255,255,0.05);
+    color:white;
+}
+
+/* Textarea size */
+.contact-form textarea{
+    resize:none;
+    height:120px;
+}
+
+/* Submit button */
+.contact-form button{
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(to right,#d4af37,#f5d76e);
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* Button hover */
+.contact-form button:hover{
+    box-shadow:0 0 20px rgba(212,175,55,0.7);
+}
+
+/* ================= FOOTER ================= */
+footer{
+    padding:20px;
+    margin-top:40px;
+    border-top:1px solid rgba(212,175,55,0.2);
+}
+
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width:768px){
+
+    /* Reduce hero text size */
+    .hero h2{
+        font-size:40px;
+    }
+
+    /* Stack project cards vertically */
+    .projects-container{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    /* Stack navbar items */
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+}
